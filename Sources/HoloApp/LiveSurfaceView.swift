@@ -78,17 +78,6 @@ struct LiveSurfaceView: View {
             compactGauge("Confidence", value: model.lastDecision?.confidence ?? 0)
             compactGauge("Signal", value: model.lastDecision?.signalStrength ?? model.audio.liveLevel)
 
-            if let latency = model.lastDecision?.processingLatencyMilliseconds, latency > 0 {
-                Divider().frame(height: 34)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(String(format: "%.1f ms", latency))
-                        .font(.callout.monospacedDigit())
-                    Text("Processing")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-            }
-
             Spacer()
 
             Button("Recalibrate", systemImage: "arrow.triangle.2.circlepath") {
