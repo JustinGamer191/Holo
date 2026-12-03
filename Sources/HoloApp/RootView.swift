@@ -38,7 +38,7 @@ struct RootView: View {
     }
 
     private func navigationRow(_ section: AppSection) -> some View {
-        Label(section.title, systemImage: section.symbol)
+        Label(section.title, image: section.symbol)
             .tag(section)
             .disabled(!model.canNavigate(to: section))
     }

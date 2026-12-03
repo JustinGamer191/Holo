@@ -24,11 +24,11 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
 
     var symbol: String {
         switch self {
-        case .live: return "rectangle.split.2x1.fill"
-        case .calibrate: return "scope"
-        case .diagnostics: return "waveform.path.ecg"
-        case .evaluate: return "checkmark.seal"
-        case .actions: return "slider.horizontal.3"
+        case .live: return "holo.desk"
+        case .calibrate: return "holo.calibrate"
+        case .diagnostics: return "holo.diagnostics"
+        case .evaluate: return "holo.evaluate"
+        case .actions: return "holo.actions"
         }
     }
 }
