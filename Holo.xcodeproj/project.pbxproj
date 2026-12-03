@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		00393C6A55E3BC29CE9658DE /* FeatureExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC892138F3ABE811DD0C9B9E /* FeatureExtractorTests.swift */; };
+		033F0E8BD3EDFA3CB2ECFC78 /* TapDetectionAccuracyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7BC7A4D209FBC529D7387DD /* TapDetectionAccuracyTests.swift */; };
 		05E854256BF905FC9837508B /* ActiveProbeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2314DF6CA5215BF112A083E /* ActiveProbeTests.swift */; };
 		075B0E602F2E3E9147D8B959 /* HoloReplaySupport.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E6563A08AB6A3307AEDF48FF /* HoloReplaySupport.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		0F5D1CD5D1CCF1B11927B9BA /* Zone.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD429399EABE14BA1A5A84CF /* Zone.swift */; };
@@ -17,6 +18,7 @@
 		1CF0B14F773C8DC088C1F50A /* ImpactEventGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50EC1749E3FB99D9FA73F60 /* ImpactEventGate.swift */; };
 		1F5E259A3212B2D56F4FDB43 /* LiveSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8276F53CD4BAD0E4134BE5E /* LiveSurfaceView.swift */; };
 		236657FC272AE9DBB7EA7199 /* AsyncBooleanRequestGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FC3D4D5C46CF5CFA909429 /* AsyncBooleanRequestGate.swift */; };
+		268A0893E345154C533CF925 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FD4995B0612707674D54A0F2 /* Assets.xcassets */; };
 		272C889FD1064A76FA2EB74E /* HoloCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1E426090AD292A90A8D04E8A /* HoloCore.framework */; };
 		287488E02E5FB074A6E6CB7E /* SensingStrategyResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDEA27E2019A5DC6A56242D3 /* SensingStrategyResolver.swift */; };
 		2FEB113908FC6ED2E46F05C2 /* FFT.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C797ED25B4E0F506DC4F10 /* FFT.swift */; };
@@ -29,8 +31,6 @@
 		53B53A46371B34216E082389 /* AudioHardwarePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1637550E7F75A6E7BFCE8862 /* AudioHardwarePolicyTests.swift */; };
 		5A6F55DFDAE55D36753BC3BF /* AudioCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634844CB07B4E483B2423FEB /* AudioCaptureService.swift */; };
 		5B7C275226A76CE84A986426 /* DetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EDE7CBFB7D30EF016984BB /* DetectorTests.swift */; };
-		A2530FC50E0A719C02366586 /* TapDetectionHarness.swift in Sources */ = {isa = PBXBuildFile; fileRef = F14E4D269CBB8E6395371ED2 /* TapDetectionHarness.swift */; };
-		1BDE485D620E4A8F9D142DFA /* TapDetectionAccuracyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005AD58C7F4914AFDF0199BF /* TapDetectionAccuracyTests.swift */; };
 		5BA2A1CF3E0DCE6A8C4F698A /* PersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E202AF9AF65D4A6DAD062BA /* PersistenceTests.swift */; };
 		5CFC182DD58D4A037DC6CCC3 /* LocalActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC2F285F73EF896D8A3EF6EF /* LocalActions.swift */; };
 		601F74CFC9FCE1AC967CA0F1 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F542BE59EBC93B85BBB829 /* Diagnostics.swift */; };
@@ -75,6 +75,7 @@
 		DC41FD3CA77E2D96800F7774 /* HoloCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 1E426090AD292A90A8D04E8A /* HoloCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		E368F6F2A23146D98CED6C40 /* HoloCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1E426090AD292A90A8D04E8A /* HoloCore.framework */; };
 		E432550D743B42A4815F7843 /* LocalActionPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E98E621F82CBBE59FD3A41C /* LocalActionPlannerTests.swift */; };
+		E8B8334F62C47B898049F06F /* TapDetectionHarness.swift in Sources */ = {isa = PBXBuildFile; fileRef = E56D53609082EFDF218A9DEE /* TapDetectionHarness.swift */; };
 		E8B9DECE1EEA7A6F9B90E876 /* HoloCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1E426090AD292A90A8D04E8A /* HoloCore.framework */; };
 		E8DADC33F304A03548BA5E5B /* ReplayScorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17E39A438DFC8A1DF7F1E713 /* ReplayScorer.swift */; };
 		F129CE57FFD1555BB0DD06AA /* AudioTimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D35269A8759E31FCD6471E5E /* AudioTimelineTests.swift */; };
@@ -244,8 +245,6 @@
 		842EC62CC014DA5394B1689E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		86A507F42CD54A8C912E8857 /* HoloApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloApp.swift; sourceTree = "<group>"; };
 		89EDE7CBFB7D30EF016984BB /* DetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectorTests.swift; sourceTree = "<group>"; };
-		F14E4D269CBB8E6395371ED2 /* TapDetectionHarness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapDetectionHarness.swift; sourceTree = "<group>"; };
-		005AD58C7F4914AFDF0199BF /* TapDetectionAccuracyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapDetectionAccuracyTests.swift; sourceTree = "<group>"; };
 		8DD162A27694A39536B08B76 /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
 		8E1D1C9C0CD80F11D490685E /* HoloTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloTheme.swift; sourceTree = "<group>"; };
 		8E202AF9AF65D4A6DAD062BA /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
@@ -268,12 +267,15 @@
 		E112452DBE7F997A2D3F5A09 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		E16C01A483EE0B2355493E69 /* GuidedSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidedSessionTests.swift; sourceTree = "<group>"; };
 		E3398CF16BF083A03B5897A9 /* EvaluationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluationView.swift; sourceTree = "<group>"; };
+		E56D53609082EFDF218A9DEE /* TapDetectionHarness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapDetectionHarness.swift; sourceTree = "<group>"; };
 		E6563A08AB6A3307AEDF48FF /* HoloReplaySupport.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = HoloReplaySupport.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7BC7A4D209FBC529D7387DD /* TapDetectionAccuracyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapDetectionAccuracyTests.swift; sourceTree = "<group>"; };
 		E97704CED99344632D2F7E3C /* WaveFileWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveFileWriter.swift; sourceTree = "<group>"; };
 		EB7C209B453DD357A83213CF /* GuidedNavigationGateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidedNavigationGateTests.swift; sourceTree = "<group>"; };
 		ED798B1FD296DDD1C10BEB25 /* LocalActionPlanning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalActionPlanning.swift; sourceTree = "<group>"; };
 		F2617B4342CDE806669B5B5A /* Holo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Holo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FC892138F3ABE811DD0C9B9E /* FeatureExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureExtractorTests.swift; sourceTree = "<group>"; };
+		FD4995B0612707674D54A0F2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FDEA27E2019A5DC6A56242D3 /* SensingStrategyResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensingStrategyResolver.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -379,8 +381,8 @@
 				4E98E621F82CBBE59FD3A41C /* LocalActionPlannerTests.swift */,
 				8E202AF9AF65D4A6DAD062BA /* PersistenceTests.swift */,
 				0BA724F536C59813B17CD8E1 /* PipelineIntegrationTests.swift */,
-				005AD58C7F4914AFDF0199BF /* TapDetectionAccuracyTests.swift */,
-				F14E4D269CBB8E6395371ED2 /* TapDetectionHarness.swift */,
+				E7BC7A4D209FBC529D7387DD /* TapDetectionAccuracyTests.swift */,
+				E56D53609082EFDF218A9DEE /* TapDetectionHarness.swift */,
 				DFBB34244A6DD0993CECF316 /* ZoneTopologyTests.swift */,
 			);
 			path = HoloCoreTests;
@@ -498,6 +500,7 @@
 			children = (
 				138781D29C8F493B4BEBF347 /* AppModel.swift */,
 				21EF305DC4A12A1ABEF34C4B /* AppSection.swift */,
+				FD4995B0612707674D54A0F2 /* Assets.xcassets */,
 				634844CB07B4E483B2423FEB /* AudioCaptureService.swift */,
 				06C2F6E8443039D83D1F6B16 /* CalibrationView.swift */,
 				4B9EA1642DC1B50D9B998D42 /* DeskMapView.swift */,
@@ -751,6 +754,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8D0E86BAA5C6386B544E3C8E /* AppIcon.icns in Resources */,
+				268A0893E345154C533CF925 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -842,8 +846,8 @@
 				E432550D743B42A4815F7843 /* LocalActionPlannerTests.swift in Sources */,
 				5BA2A1CF3E0DCE6A8C4F698A /* PersistenceTests.swift in Sources */,
 				70C2F5C3E9CE788F9FF340C6 /* PipelineIntegrationTests.swift in Sources */,
-				1BDE485D620E4A8F9D142DFA /* TapDetectionAccuracyTests.swift in Sources */,
-				A2530FC50E0A719C02366586 /* TapDetectionHarness.swift in Sources */,
+				033F0E8BD3EDFA3CB2ECFC78 /* TapDetectionAccuracyTests.swift in Sources */,
+				E8B8334F62C47B898049F06F /* TapDetectionHarness.swift in Sources */,
 				982737BAE8582ADB7DB0C1B6 /* ZoneTopologyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
