@@ -45,6 +45,7 @@ final class AppModel: ObservableObject {
     @Published var selectedProfileID: UUID?
     @Published private(set) var activeZone: DeskZone?
     @Published private(set) var lastDecision: ClassificationDecision?
+    @Published private(set) var latestProcessingLatencyMilliseconds: Double?
     @Published private(set) var statusMessage = "Ready to map your desk"
     @Published private(set) var calibrationSession: CalibrationSession?
     @Published private(set) var calibrationValidation: CrossValidationResult?
@@ -666,6 +667,7 @@ final class AppModel: ObservableObject {
     }
 
     private func handle(_ observation: TapObservation) {
+        latestProcessingLatencyMilliseconds = observation.processingLatencyMilliseconds
         if debugRecordingEnabled {
             let label = currentCaptureLabel
             do {

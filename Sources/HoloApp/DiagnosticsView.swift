@@ -64,7 +64,7 @@ struct DiagnosticsView: View {
                         LabeledContent("Clipping", value: String(format: "%.1f%%", quality.clippingFraction * 100))
                     }
 
-                    if let latency = model.lastDecision?.processingLatencyMilliseconds, latency > 0 {
+                    if let latency = model.latestProcessingLatencyMilliseconds, latency > 0 {
                         LabeledContent("Processing latency", value: String(format: "%.1f ms", latency))
                     }
                 }
