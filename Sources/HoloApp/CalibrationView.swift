@@ -38,10 +38,8 @@ struct CalibrationView: View {
                         TextField("MacBook position", text: $model.calibrationDraft.laptopPositionNote, prompt: Text("Centered, near the back edge…"))
                     }
 
-                    DisclosureGroup(isExpanded: $showSensing) {
+                    DisclosureGroup("Sensing", isExpanded: $showSensing) {
                         sensingOptions
-                    } label: {
-                        LabeledContent("Sensing", value: model.calibrationDraft.strategy.displayName)
                     }
                 }
 
@@ -83,28 +81,25 @@ struct CalibrationView: View {
                 Text(strategy.displayName).tag(strategy)
             }
         }
-        Text(model.calibrationDraft.strategy.detail)
-            .font(.caption)
-            .foregroundStyle(.secondary)
-        if model.calibrationDraft.strategy != .passive {
-            Label("Uses a quiet repeating speaker chirp", systemImage: "speaker.wave.2")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 4) {
+            Text(model.calibrationDraft.strategy.detail)
+            if model.calibrationDraft.strategy != .passive {
+                Label("Uses a quiet repeating speaker chirp", systemImage: "speaker.wave.2")
+            }
+            if let comparison = model.applicableApproachComparison {
+                Label(
+                    "The latest diagnostics comparison selected \(comparison.selectedStrategy.displayName).",
+                    systemImage: "checkmark.circle"
+                )
+            } else {
+                Text(model.selectedProfile == nil
+                    ? "Passive sensing is used until you compare approaches in Diagnostics."
+                    : "This profile keeps its saved approach until you compare approaches on this desk.")
+            }
         }
-        if let comparison = model.applicableApproachComparison {
-            Label(
-                "The latest diagnostics comparison selected \(comparison.selectedStrategy.displayName).",
-                systemImage: "checkmark.circle"
-            )
-            .font(.caption)
-            .foregroundStyle(.secondary)
-        } else {
-            Text(model.selectedProfile == nil
-                ? "Passive sensing is used until you compare approaches in Diagnostics."
-                : "This profile keeps its saved approach until you compare approaches on this desk.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func activeCalibration(_ session: CalibrationSession) -> some View {
