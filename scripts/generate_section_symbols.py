@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerates the custom sidebar SF Symbols in Sources/HoloApp/Assets.xcassets from 24pt stroke designs. Requires `pip install picosvg`."""
-S='fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+S='fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"'
 F='fill="#000"'
 icons = {
  "holo.desk": f'''<rect x="2.5" y="4.5" width="19" height="15" rx="2.6" {S}/>
@@ -13,7 +13,7 @@ icons = {
 <path d="M5.4 8.4a6 6 0 0 0 0 7.2 M2.6 6.2a9.6 9.6 0 0 0 0 11.6" {S}/>''',
  "holo.evaluate": f'''<rect x="3" y="3" width="7.5" height="7.5" rx="2" {S}/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" {S}/>
 <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" {S}/><path d="M13.6 17.6l2.6 2.7 4.9-5.6" {S}/>''',
- "holo.diagnostics": f'''<path d="M4 14.5v3 M8 9v8.5 M12 4.5v13 M16 8v9.5 M20 12.5v5 M3 21h18" {S}/>''',
+ "holo.diagnostics": f'''<path d="M4 13.75v3 M8 8.25v8.5 M12 3.75v13 M16 7.25v9.5 M20 11.75v5 M3 20.25h18" {S}/>''',
 }
 import re,os,subprocess,json,tempfile
 TMP=os.path.join(tempfile.gettempdir(),"holo-symbol.svg")
@@ -22,7 +22,7 @@ OUT=os.path.join(os.path.dirname(__file__),"..","Sources","HoloApp","Assets.xcas
 os.makedirs(OUT,exist_ok=True)
 json.dump({"info":{"author":"xcode","version":1}},open(f"{OUT}/Contents.json","w"),indent=2)
 # (variant, baseline, capline, scale) — SF Symbols template 3.0 guide positions
-variants=[("S",696,625.541,3.2),("M",1126,1055.54,4.0),("L",1556,1485.54,5.2)]
+variants=[("S",696,625.541,4.3),("M",1126,1055.54,5.4),("L",1556,1485.54,7.0)]
 CX=1650
 def paths(body,scale,cy):
     tx=CX-12*scale; ty=cy-12*scale
