@@ -63,6 +63,10 @@ struct DiagnosticsView: View {
                         LabeledContent("Peak amplitude", value: String(format: "%.3f", quality.peakAmplitude))
                         LabeledContent("Clipping", value: String(format: "%.1f%%", quality.clippingFraction * 100))
                     }
+
+                    if let latency = model.latestProcessingLatencyMilliseconds, latency > 0 {
+                        LabeledContent("Processing latency", value: String(format: "%.1f ms", latency))
+                    }
                 }
 
                 Section("Labeled capture") {

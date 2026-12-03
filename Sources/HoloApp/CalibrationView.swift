@@ -4,6 +4,8 @@ import SwiftUI
 struct CalibrationView: View {
     @ObservedObject var model: AppModel
     @State private var showRejectionTraining = true
+    @State private var showDetails = false
+    @State private var showSensing = false
 
     var body: some View {
         Group {
@@ -22,55 +24,26 @@ struct CalibrationView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Set up your desk")
                     .font(.title.weight(.semibold))
-                Text("Ten clean taps in each of four broad zones. Spread them around each highlighted area so Holo learns the whole zone, not one point.")
+                Text("Keep the MacBook where it normally stays and clear anything touching it. Then tap ten times around each of four zones with one finger and similar force.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
 
             Form {
-                Section("Profile") {
+                Section {
                     TextField("Name", text: $model.calibrationDraft.name, prompt: Text("My Desk"))
-                    TextField("Surface", text: $model.calibrationDraft.surfaceDescription, prompt: Text("Wood, laminate, glass…"))
-                    TextField("MacBook position", text: $model.calibrationDraft.laptopPositionNote, prompt: Text("Centered, near the back edge…"))
-                }
 
-                Section("Sensing") {
-                    Picker("Approach", selection: $model.calibrationDraft.strategy) {
-                        ForEach(SensingStrategy.allCases) { strategy in
-                            Text(strategy.displayName).tag(strategy)
-                        }
+                    DisclosureGroup("Details", isExpanded: $showDetails) {
+                        TextField("Surface", text: $model.calibrationDraft.surfaceDescription, prompt: Text("Wood, laminate, glass…"))
+                        TextField("MacBook position", text: $model.calibrationDraft.laptopPositionNote, prompt: Text("Centered, near the back edge…"))
                     }
-                    Text(model.calibrationDraft.strategy.detail)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    if model.calibrationDraft.strategy != .passive {
-                        Label("Uses a quiet repeating speaker chirp", systemImage: "speaker.wave.2")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
 
-                Section("Before calibration") {
-                    Label("Put the MacBook where it normally stays", systemImage: "macbook")
-                    Label("Clear objects and cables that touch the MacBook", systemImage: "rectangle.dashed")
-                    Label("Use one finger and a similar natural force, but vary the position within each zone", systemImage: "hand.tap")
+                    DisclosureGroup("Sensing", isExpanded: $showSensing) {
+                        sensingOptions
+                    }
                 }
 
                 Section {
-                    if let comparison = model.applicableApproachComparison {
-                        Label(
-                            "The latest diagnostics comparison selected \(comparison.selectedStrategy.displayName).",
-                            systemImage: "checkmark.circle"
-                        )
-                    } else {
-                        Label(
-                            model.selectedProfile == nil
-                                ? "Passive sensing is selected until you compare approaches in Diagnostics."
-                                : "This profile keeps its saved approach until you compare approaches on this desk.",
-                            systemImage: "info.circle"
-                        )
-                    }
-
                     HStack {
                         if let profile = model.selectedProfile {
                             Button("Recalibrate \(profile.name)") {
@@ -99,6 +72,34 @@ struct CalibrationView: View {
         .frame(maxWidth: 680, alignment: .leading)
         .padding(36)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var sensingOptions: some View {
+        Picker("Approach", selection: $model.calibrationDraft.strategy) {
+            ForEach(SensingStrategy.allCases) { strategy in
+                Text(strategy.displayName).tag(strategy)
+            }
+        }
+        VStack(alignment: .leading, spacing: 4) {
+            Text(model.calibrationDraft.strategy.detail)
+            if model.calibrationDraft.strategy != .passive {
+                Label("Uses a quiet repeating speaker chirp", systemImage: "speaker.wave.2")
+            }
+            if let comparison = model.applicableApproachComparison {
+                Label(
+                    "The latest diagnostics comparison selected \(comparison.selectedStrategy.displayName).",
+                    systemImage: "checkmark.circle"
+                )
+            } else {
+                Text(model.selectedProfile == nil
+                    ? "Passive sensing is used until you compare approaches in Diagnostics."
+                    : "This profile keeps its saved approach until you compare approaches on this desk.")
+            }
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func activeCalibration(_ session: CalibrationSession) -> some View {
