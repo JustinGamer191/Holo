@@ -2,7 +2,7 @@ import XCTest
 @testable import HoloCore
 
 final class DetectorTests: XCTestCase {
-    func testDetectorIgnoresSteadyBackgroundAndFindsImpulse() {
+    func testDetectorIgnoresSteadyBackgroundAndFindsImpulse() throws {
         let sampleRate = 48_000.0
         let detector = StreamingTapDetector(sampleRate: sampleRate, channelCount: 1)
         var events: [DetectedTap] = []
@@ -21,22 +21,39 @@ final class DetectorTests: XCTestCase {
         }
 
         XCTAssertEqual(events.count, 1)
-        XCTAssertEqual(events[0].channels[0].count, detector.analysisWindowSamples)
-        XCTAssertGreaterThan(events[0].onsetOffset, 0)
+        let event = try XCTUnwrap(events.first, "Impulse was not detected")
+        let impulseIndex = 80 * 512 + 120
+        let onsetError = Int(event.streamSampleIndex) - impulseIndex
+        XCTAssertTrue((0...2).contains(onsetError), "Onset reported \(onsetError) samples from the impulse")
+        XCTAssertEqual(event.channels[0].count, detector.analysisWindowSamples)
+        XCTAssertEqual(event.channels[0][event.onsetOffset - onsetError], 0.2, "Window must place the impulse at onsetOffset")
     }
 
     func testDetectorHonorsRefractoryPeriod() {
+        let sampleRate = 48_000.0
         let detector = StreamingTapDetector(
-            sampleRate: 48_000,
+            sampleRate: sampleRate,
             channelCount: 1,
             analysisDuration: 0.025,
             warmUpDuration: 0
         )
-        var chunk = Array(repeating: Float.zero, count: 512)
-        chunk[100] = 0.3
-        var events: [DetectedTap] = []
-        for _ in 0..<4 { events += detector.process(channels: [chunk]) }
-        XCTAssertLessThanOrEqual(events.count, 1)
+        var stream = LabeledStream(sampleRate: sampleRate, duration: 1)
+        let first = 100
+        let afterDeadTime = first + Int(sampleRate * 0.40)
+        stream.addTap(atSample: first, peak: 0.3)
+        // 25 ms window + 140 ms refractory: these two must be suppressed.
+        stream.addTap(atSample: first + Int(sampleRate * 0.060), peak: 0.3)
+        stream.addTap(atSample: first + Int(sampleRate * 0.120), peak: 0.3)
+        stream.addTap(atSample: afterDeadTime, peak: 0.3)
+
+        let score = DetectionScore.score(
+            events: detector.run(stream),
+            truth: [first, afterDeadTime],
+            sampleRate: sampleRate,
+            tolerance: 0.001
+        )
+        XCTAssertEqual(score.recall, 1, "\(score)")
+        XCTAssertEqual(score.precision, 1, "Taps inside the refractory period must not emit: \(score)")
     }
 
     func testDetectorDoesNotTriggerOnActiveProbe() {
@@ -88,6 +105,8 @@ final class DetectorTests: XCTestCase {
         }
 
         XCTAssertEqual(tapEvents.count, 1, "A real impulse must remain detectable above the learned room floor")
+        let onsetError = Int(tapEvents.first?.streamSampleIndex ?? -1) - (120 * 512 + 120)
+        XCTAssertTrue((0...4).contains(onsetError), "Onset reported \(onsetError) samples from the impulse")
     }
 
     func testImpactGateRejectsPlosiveSpeechButKeepsAResonantTap() {

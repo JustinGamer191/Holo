@@ -295,6 +295,33 @@ final class TapDetectionAccuracyTests: XCTestCase {
         }
     }
 
+    func testActiveProbeNeverHidesTaps() {
+        for seed in UInt64(1)...3 {
+            var generator = SeededNoise(state: seed)
+            var stream = LabeledStream(sampleRate: sampleRate, duration: 9)
+            stream.addWhiteNoise(rms: 0.0005, generator: &generator)
+            stream.addProbeLoop()
+            var time = 1.0
+            while time < 8.6 {
+                stream.addTap(
+                    atSample: stream.sampleIndex(at: time),
+                    peak: 0.05 + generator.unit() * 0.25,
+                    shape: .random(generator: &generator)
+                )
+                time += 0.30 + generator.unit() * 0.10
+            }
+            let detector = StreamingTapDetector(sampleRate: sampleRate, channelCount: 1)
+            let score = DetectionScore.score(
+                events: detector.run(stream),
+                truth: stream.tapOnsets,
+                sampleRate: sampleRate,
+                tolerance: onsetTolerance
+            )
+            XCTAssertEqual(score.recall, 1, "seed \(seed): \(score)")
+            XCTAssertEqual(score.precision, 1, "seed \(seed): \(score)")
+        }
+    }
+
     func testRoomGettingLouderDoesNotCascadeAndTapsRemainDetectable() {
         for loudRMS in [0.003, 0.006, 0.015, 0.03] {
             var generator = SeededNoise(state: 5)
